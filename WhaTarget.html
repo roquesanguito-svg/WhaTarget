@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhaTarget</title>
+
+  <!-- Fuente profesional -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin:0;
+      padding:0;
+      font-family: Arial, sans-serif;
+      background-color:white; /* Fondo blanco */
+      color:#333; /* Texto gris oscuro */
+    }
+
+    /* Contenedor principal con borde RGB animado */
+    .container {
+      max-width:1000px;
+      margin:40px auto;
+      padding:30px;
+      border-radius:15px;
+      background-color:white;
+      box-shadow:0 0 20px rgba(0,0,0,0.2);
+      position:relative;
+      overflow:hidden;
+      border:8px solid;
+      border-image: linear-gradient(270deg, red, green, blue, red) 1;
+      animation: borderRGB 10s linear infinite;
+    }
+
+    @keyframes borderRGB {
+      0% { border-image: linear-gradient(270deg, red, green, blue, red) 1; }
+      25% { border-image: linear-gradient(270deg, green, blue, red, green) 1; }
+      50% { border-image: linear-gradient(270deg, blue, red, green, blue) 1; }
+      75% { border-image: linear-gradient(270deg, red, blue, green, red) 1; }
+      100% { border-image: linear-gradient(270deg, red, green, blue, red) 1; }
+    }
+
+    section { margin-bottom:60px; }
+
+    /* Título minimalista negro */
+    .titulo {
+      text-align:center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight:600;
+      font-size:56px;
+      color:#000000; /* negro */
+      text-decoration: underline;
+      margin-bottom:50px;
+      opacity:0;
+      transform: translateY(-20px);
+      animation: tituloEntrada 1s ease-out forwards;
+    }
+
+    @keyframes tituloEntrada {
+      0% { opacity:0; transform: translateY(-20px); }
+      100% { opacity:1; transform: translateY(0); }
+    }
+
+    /* Recuadros zigzag */
+    .zigzag-container {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:50px;
+    }
+
+    .recuadro {
+      background:#f0f0f0;
+      padding:20px;
+      border-radius:10px;
+      border:2px solid #FFD700; /* dorado */
+      min-width:250px;
+      max-width:45%;
+      color:#333; /* texto gris oscuro */
+      margin-bottom:30px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease, opacity 0.5s ease;
+      opacity:0; /* invisible inicialmente */
+      transform: translateY(30px);
+    }
+
+    .recuadro.visible {
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .recuadro.left { order:1; }
+    .recuadro.right { order:2; }
+
+    .recuadro:hover {
+      transform: translateY(-5px);
+      box-shadow:0 0 15px #FFD700; /* iluminación dorada */
+    }
+
+    h2 {
+      color:#FFD700; /* títulos dorados */
+    }
+
+    /* Botón WhatsApp grande */
+    .whatsapp-btn {
+      width:100px;
+      height:100px;
+      background-color:#25D366;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin:0 auto;
+      transition: transform 0.3s ease;
+    }
+
+    .whatsapp-btn:hover { transform: scale(1.1); }
+
+    .btn-text { 
+      text-align:center; 
+      font-weight:bold; 
+      margin-top:10px;
+      color:#FFD700;
+    }
+
+    /* Botón flotante WhatsApp */
+    .whatsapp-flotante {
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      width:80px;
+      height:80px;
+      background-color:#25D366;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:999;
+      transition: transform 0.3s ease;
+      box-shadow:0 0 10px rgba(0,0,0,0.3);
+    }
+    .whatsapp-flotante:hover { transform: scale(1.1); }
+    .whatsapp-flotante img {
+      width:50px;
+      height:50px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Título -->
+    <h1 class="titulo">WhaTarget</h1>
+
+    <!-- Quiénes somos -->
+    <section>
+      <h2 style="text-align:center;">¿Quiénes somos?</h2>
+      <p style="text-align:center; line-height:1.6;">
+        <span id="animQuienes"></span>
+      </p>
+    </section>
+
+    <!-- Qué hacemos -->
+    <section>
+      <h2 style="text-align:center;">¿Qué hacemos?</h2>
+      <p style="text-align:center; line-height:1.6;">
+        <span id="animQueHacemos"></span>
+      </p>
+    </section>
+
+    <!-- Botón WhatsApp grande -->
+    <section style="text-align:center; margin-top:40px; margin-bottom:60px;">
+      <a href="https://wa.me/525645253530" target="_blank" style="text-decoration:none;">
+        <div class="whatsapp-btn">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width:50px; height:50px;">
+        </div>
+        <div class="btn-text">EMPIEZA A VENDER CON NOSOTROS</div>
+      </a>
+    </section>
+
+    <!-- Ejemplos de mensajes zigzag -->
+    <section>
+      <h2 style="text-align:center; margin-bottom:40px;">Ejemplos de mensajes</h2>
+      <p style="text-align:center; color:gray; font-style:italic;">*Estos son solo ejemplos; pueden variar según el negocio y cómo lo quiera el cliente.*</p>
+      <div class="zigzag-container">
+        <div class="recuadro left">
+          <strong>Mensaje de bienvenida:</strong>
+          <p>Hola 👋 ¡Gracias por contactarnos! ¿En qué podemos ayudarte hoy?</p>
+        </div>
+        <div class="recuadro right">
+          <strong>Respuesta a precio:</strong>
+          <p>El precio es $1,500 MXN, listo para entrega hoy mismo. Este precio lo vale porque es un trabajo hecho por expertos certificados.</p>
+        </div>
+        <div class="recuadro left">
+          <strong>Respuesta “lo pienso”:</strong>
+          <p>No hay problema 😊. Mientras lo decides, puedo mostrarte más ejemplos de cómo funciona nuestro sistema.</p>
+        </div>
+        <div class="recuadro right">
+          <strong>Mensaje de cierre:</strong>
+          <p>Perfecto 🙌 ¿Nos das tus datos para enviarte todo listo y empezar a vender hoy mismo?</p>
+        </div>
+        <div class="recuadro left">
+          <strong>Mensaje de seguimiento:</strong>
+          <p>Hola de nuevo 👋, solo quería recordarte que tu sistema de mensajes está listo y puede empezar a generar ventas hoy mismo.</p>
+        </div>
+        <div class="recuadro right">
+          <strong>Promoción especial:</strong>
+          <p>Si compras hoy, recibirás un descuento especial en tu próximo paquete de mensajes adicionales. Aprovecha esta oportunidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Por qué elegirnos -->
+    <section>
+      <h2 style="text-align:center;">Por qué elegirnos</h2>
+      <p style="text-align:center; line-height:1.6;">
+        WhaTarget es una plataforma confiable y profesional. Nuestro equipo de expertos certificados crea sistemas de mensajes listos para WhatsApp que te ayudan a cerrar más ventas sin gastar en publicidad. Además, diseñamos bots especiales que contestan automáticamente a tus clientes para que nunca pierdas una venta. Ofrecemos soporte rápido y atención personalizada. De vez en cuando aplicamos descuentos y promociones especiales para nuestros clientes.
+      </p>
+    </section>
+
+    <!-- Valor resumido para confianza -->
+    <section>
+      <h2 style="text-align:center;">Valor real de nuestro servicio</h2>
+      <p style="text-align:center; line-height:1.6;">
+        En WhaTarget no solo entregamos mensajes listos para copiar y pegar. Ofrecemos <strong>soluciones profesionales, personalizadas y confiables</strong> que ahorran tiempo, aumentan tus ventas y mejoran la comunicación con tus clientes. Incluye bots automáticos que contestan por ti, para que nunca pierdas una oportunidad de venta. Nuestro servicio está diseñado por expertos certificados, listo para usar desde el primer día.
+      </p>
+    </section>
+
+    <!-- Número de contacto -->
+    <section>
+      <h2 style="text-align:center;">Contáctanos</h2>
+      <p style="text-align:center; font-size:18px;">📲 WhatsApp: 56 4525 3530</p>
+    </section>
+
+  </div>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/525645253530" target="_blank" class="whatsapp-flotante">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <!-- Animación máquina de escribir + animación scroll -->
+  <script>
+    const textoQuienes = "Somos WhaTarget, un equipo profesional que ayuda a negocios pequeños y medianos a vender más por WhatsApp mediante mensajes listos para copiar y pegar. Nuestra experiencia garantiza que cada mensaje tenga un objetivo claro y profesional.";
+    
+    const textoQueHacemos = "Creamos sistemas de mensajes para WhatsApp que te permiten cerrar más ventas sin gastar en publicidad. Incluye mensajes de bienvenida, respuestas a precios, dudas o cierres, todo listo para usar de forma inmediata. Además, diseñamos bots especiales que contestan automáticamente a tus clientes para que nunca pierdas una venta.";
+
+    let i=0, j=0;
+    function maquinaDeEscribir() {
+      if(i < textoQuienes.length){
+        document.getElementById("animQuienes").innerHTML += textoQuienes.charAt(i);
+        i++;
+      } else if(j < textoQueHacemos.length){
+        document.getElementById("animQueHacemos").innerHTML += textoQueHacemos.charAt(j);
+        j++;
+      }
+      setTimeout(maquinaDeEscribir, 25);
+    }
+
+    window.onload = maquinaDeEscribir;
+
+    // Animación scroll recuadros
+    const recuadros = document.querySelectorAll('.recuadro');
+    function checkScroll() {
+      const triggerBottom = window.innerHeight - 50;
+      recuadros.forEach(box => {
+        const boxTop = box.getBoundingClientRect().top;
+        if(boxTop < triggerBottom) {
+          box.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', checkScroll);
+    window.addEventListener('load', checkScroll);
+  </script>
+
+</body>
+</html>
